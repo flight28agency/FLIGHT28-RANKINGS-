@@ -3,20 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0613">
-  <meta name="description" content="MJ’s official links. Apply to Flight28, explore interactive games for TikTok LIVE, watch MJ, and join the Discord community.">
+  <meta name="theme-color" content="#080705">
+  <meta name="description" content="MJ's official links. Apply to Flight28, explore interactive games for TikTok LIVE, watch MJ, and join the Discord community.">
   <meta property="og:title" content="MJ | Jet Army">
   <meta property="og:description" content="Flight28 Creator Network, games, TikTok and Discord.">
+  <meta property="og:url" content="https://flight28agency.github.io/FLIGHT28-RANKINGS-/mj/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="cover.jpg">
+  <meta property="og:image" content="https://flight28agency.github.io/FLIGHT28-RANKINGS-/mj/cover.jpg?v=gold28">
   <title>MJ | Jet Army</title>
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="preload" as="image" href="mj.webp">
-  <link rel="preload" as="image" href="storm.webp" media="(min-aspect-ratio: 1/1)">
-  <link rel="preload" as="image" href="phone.webp" media="(max-aspect-ratio: 1/1)">
-  <link rel="stylesheet" href="style.css">
-  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){try{if(localStorage.getItem('mjMotion')!=='off')document.documentElement.classList.add('opening')}catch(e){document.documentElement.classList.add('opening')}}</script>
-  <script defer src="main.js"></script>
+  <link rel="icon" href="favicon.png?v=gold28" type="image/png">
+  <link rel="preload" as="image" href="mj.webp?v=gold28">
+  <link rel="preload" as="image" href="storm.webp?v=gold28" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" as="image" href="phone.webp?v=gold28" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="style.css?v=gold28">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let animate = true;
+      try { animate = localStorage.getItem('mjMotion') !== 'off'; } catch {}
+      if (animate) {
+        document.documentElement.classList.add('opening','waiting');
+        setTimeout(() => {
+          const list = document.documentElement.classList;
+          if (list.contains('waiting')) list.remove('opening','waiting');
+        }, 3600);
+      }
+    }
+  </script>
+  <script defer src="flight.js?v=gold28"></script>
+  <script defer src="main.js?v=gold28"></script>
 </head>
 <body>
   <div class="world" aria-hidden="true">
@@ -25,6 +39,7 @@
     <div class="shade"></div>
   </div>
   <canvas id="sparks" aria-hidden="true"></canvas>
+  <button id="skip" hidden>Skip intro <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l8 7-8 7m12-14v14"/></svg></button>
   <main>
     <header>
       <div class="tools">
@@ -37,7 +52,7 @@
         </button>
       </div>
       <h1>
-        <span class="mark"><img src="mj.webp" alt="MJ" width="825" height="550" fetchpriority="high"><i class="sheen"></i></span>
+        <span class="mark"><img src="mj.webp?v=gold28" alt="MJ" width="825" height="550" fetchpriority="high"><i class="sheen"></i></span>
         <span class="wordmark">
           <svg viewBox="0 0 56 12" aria-hidden="true"><path d="M0 0h52l4 4L0 1.3zm16 6h31l3 3-34-1.9z"/></svg>
           <span>JET ARMY</span>
@@ -45,22 +60,22 @@
         </span>
       </h1>
     </header>
-    <nav aria-label="MJ’s links">
+    <nav aria-label="MJ's links">
       <a class="link agency" href="https://www.tiktok.com/t/ZTDYoDJnN/" target="_blank" rel="noopener noreferrer">
-        <img src="jet.webp" width="924" height="308" alt="">
+        <img src="jet.webp?v=gold28" width="924" height="308" alt="">
         <span class="label"><strong>Join Flight28</strong><span>Apply to my agency</span></span>
       </a>
       <a class="link games" href="https://flight28games.com/" target="_blank" rel="noopener noreferrer">
-        <img src="games.webp" width="924" height="308" alt="">
+        <img src="games.webp?v=gold28" width="924" height="308" alt="">
         <span class="label"><strong>Flight28 Games</strong><span>Games for TikTok LIVE</span></span>
       </a>
-      <a class="link tiktok" href="https://www.tiktok.com/@moejet0" target="_blank" rel="noopener noreferrer">
-        <img src="tiktok.webp" width="924" height="308" alt="">
-        <span class="label"><strong>TikTok</strong><span>@moejet0</span></span>
+      <a class="link tiktok" href="https://www.tiktok.com/@mjdiditagain" target="_blank" rel="noopener noreferrer">
+        <img src="tiktok.webp?v=gold28" width="924" height="308" alt="">
+        <span class="label"><strong>TikTok</strong><span>@mjdiditagain</span></span>
       </a>
       <a class="link discord" href="https://discord.gg/fFtFDste2V" target="_blank" rel="noopener noreferrer">
-        <img src="discord.webp" width="924" height="308" alt="">
-        <span class="label"><strong>Discord</strong><span>Join MoeJet’s Family</span></span>
+        <img src="discord.webp?v=gold28" width="924" height="308" alt="">
+        <span class="label"><strong>Discord</strong><span>Join MoeJet's Family</span></span>
       </a>
     </nav>
     <footer>
@@ -68,7 +83,7 @@
     </footer>
   </main>
   <dialog id="shareBox" aria-labelledby="shareTitle">
-    <div class="dialogTop"><h2 id="shareTitle">Share MJ’s links</h2>
+    <div class="dialogTop"><h2 id="shareTitle">Share MJ's links</h2>
       <form method="dialog"><button class="circle" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button></form>
     </div>
     <div class="copyLine">

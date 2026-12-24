@@ -3,12 +3,13 @@
   const $=s=>document.querySelector(s);
   const root=document.documentElement;
   const motion=$('#motion'), share=$('#share'), replay=$('#replay');
+  const skip=$('#skip');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const layer=$('#sparks'), ctx=layer.getContext('2d');
   const shareBox=$('#shareBox'), urlBox=$('#pageUrl'), copyBtn=$('#copyLink');
   const local=location.protocol!=='https:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   let moving=root.classList.contains('opening');
-  let W,H,pixels,field=[],blast=[],start=0,finish=0,request=0,last=0;
+  let W,H,pixels,field=[],blast=[],start=0,finish=0,request=0,last=0,playing=false;
   const reset=()=>{
     W=innerWidth;H=innerHeight;pixels=Math.min(2,devicePixelRatio||1);
     if(!ctx)return;
@@ -21,22 +22,23 @@
   };
   function burst(){
     const mark=$('h1').getBoundingClientRect();
-    const x=W/2,y=mark.top+$('.mark').offsetHeight/2+.24*H;
+    const x=W/2,y=.455*H;
+    root.style.setProperty('--rise',(y-mark.top-$('.mark').offsetHeight/2)+'px');
     blast=Array.from({length:W>640?85:52},()=>{
       const angle=Math.random()*Math.PI*2;
       return {x,y,dx:Math.cos(angle),dy:Math.sin(angle),length:(.14+Math.random()*.37)*Math.min(W,800),t:Math.random()*.15};
     });
-    start=performance.now()+118;
+    start=performance.now();
   }
   function render(time){
     if(!moving||!ctx||document.hidden){request=0;return;}
     request=requestAnimationFrame(render);
     const gap=time-last;
-    if(gap<30 && !blast.length)return;
+    if(gap<30 && !playing)return;
     const dt=Math.max(0,Math.min(gap,65))/1000;
     last=time;
     ctx.clearRect(0,0,W,H);
-    ctx.fillStyle='#e4c9ff';
+    ctx.fillStyle='#ffdf96';
     for(const p of field){
       p.y-=dt*p.speed;
       p.x+=dt*Math.cos(p.phase+time/1800)*6;
@@ -44,10 +46,15 @@
       ctx.globalAlpha=.38+.3*Math.sin(p.phase+time/1080);
       ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,2*Math.PI);ctx.fill();
     }
-    if(blast.length){
-      const progress=(time-start)/930;
+    ctx.globalAlpha=1;
+    if(!playing)return;
+    const elapsed=time-start;
+    if(elapsed<2620 && window.jetFlyover)window.jetFlyover(ctx,W,H,elapsed/1000);
+    if(elapsed>=2560)skip.hidden=true;
+    if(blast.length && elapsed>2000){
+      const progress=(elapsed-2000)/930;
       if(progress>1.2){blast=[];return;}
-      ctx.strokeStyle='#edcaff';
+      ctx.strokeStyle='#ffd06a';
       ctx.lineCap='round';
       for(const s of blast){
         const elapsed=progress-s.t;
@@ -64,16 +71,22 @@
   function run(){if(!request&&moving&&!document.hidden&&ctx)request=requestAnimationFrame(render);}
   function clearIntro(){
     clearTimeout(finish);
-    root.classList.remove('opening');
+    root.classList.remove('opening','waiting');
+    skip.hidden=true;playing=false;
     blast=[];
+    ctx?.clearRect(0,0,W,H);
   }
   function intro(){
     clearIntro();
     if(!moving)return;
     void root.offsetWidth;
+    burst();
+    playing=true;
+    skip.hidden=false;
     root.classList.add('opening');
-    burst();run();
-    finish=setTimeout(clearIntro,1750);
+    root.classList.remove('waiting');
+    run();
+    finish=setTimeout(clearIntro,3540);
   }
   function setMotion(enabled,preference=false){
     moving=enabled;
@@ -93,12 +106,15 @@
   reset();
   motion.hidden=replay.hidden=false;
   setMotion(moving);
-  if(moving){
-    burst();
-    finish=setTimeout(clearIntro,1750);
-  }
+  if(moving)intro();
+  skip.onclick=clearIntro;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)clearIntro();});
   motion.onclick=()=>setMotion(!moving,true);
-  replay.onclick=()=>{if(!moving)setMotion(true);intro();};
+  replay.onclick=()=>{
+    if(!moving)setMotion(true);
+    if(window.scrollY)window.scrollTo(0,0);
+    intro();
+  };
   reduced.addEventListener?.('change',event=>{if(event.matches)setMotion(false);});
   document.addEventListener('visibilitychange',run);
   window.addEventListener('resize',reset,{passive:true});
