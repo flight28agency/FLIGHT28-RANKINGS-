@@ -138,8 +138,16 @@ h2{font-size:1.25rem;letter-spacing:-.03em}
 @keyframes appear{0%{visibility:hidden;opacity:0;transform:translateY(1.45rem)}100%{visibility:visible;opacity:1;transform:none}}
 .cinema{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-2;background:#0b0805}
 .cinema video,.cinema img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
-@media (min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){
-  .cinema video,.cinema img{object-position:53% 48%}
+@media (max-aspect-ratio:10/21){
+  .cinema{background:radial-gradient(ellipse at center,#281807 0%,#070503 64%,#040302)}
+  .cinema video,.cinema img{
+    position:absolute;top:49%;transform:translateY(-49%);max-height:210vw;
+    mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 85%,transparent)
+  }
+}
+@media (min-aspect-ratio:13/10) and (max-aspect-ratio:3/2){
+  .cinema video,.cinema img{object-position:48% 48%}
 }
 @keyframes film{
   0%{opacity:.045}
@@ -210,7 +218,8 @@ h2{font-size:1.25rem;letter-spacing:-.03em}
 }
 @media(max-width:355px){
   .label strong{font-size:1.06rem}
-  .games img,.discord img{object-position:68% 50%}
+  .games img{object-position:71% 50%}
+  .discord img{object-position:68% 50%}
   .circle{width:2.5rem;height:2.5rem}
 }
 @media(prefers-reduced-motion:reduce){

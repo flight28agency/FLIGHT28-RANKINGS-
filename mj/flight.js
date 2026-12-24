@@ -12,7 +12,7 @@
     alternate.removeAttribute?.('src');
   }
   function play(onCue){
-    const ticket=++serial,vertical=innerHeight>innerWidth;
+    const ticket=++serial,vertical=innerWidth/innerHeight<1.3;
     const clip=vertical?'ascent.mp4':'horizon.mp4';
     let started=false;
     function cue(){
