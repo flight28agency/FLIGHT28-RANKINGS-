@@ -59,7 +59,7 @@ h1{display:flex;flex-direction:column;align-items:center;font-size:1rem}
 }
 .mark img{display:block;width:100%;height:auto;user-select:none}
 .sheen{position:absolute;inset:0;mask:center / contain no-repeat url("mj.webp?v=gold28");-webkit-mask:center / contain no-repeat url("mj.webp?v=gold28");mix-blend-mode:screen;pointer-events:none}
-.sheen:after{content:"";position:absolute;inset:0;background:linear-gradient(109deg,transparent 35%,#fff1c78a 43%,white 48%,transparent 54%);transform:translateX(-100%);animation:glint 7.6s 2.25s infinite}
+.sheen:after{content:"";position:absolute;inset:0;background:linear-gradient(109deg,transparent 35%,#fff1c78a 43%,white 48%,transparent 54%);transform:translateX(-100%);animation:glint 7.6s 3.69s infinite}
 .wordmark{display:flex;align-items:center;justify-content:center;gap:.6rem;color:#ffebc1;text-shadow:0 1px 12px #f5a82960}
 .wordmark span{font-size:clamp(.9rem,1.85svh,1.1rem);letter-spacing:.36em;padding-left:.36em;line-height:1.35;font-weight:850;font-style:italic}
 .wordmark svg{stroke:none;fill:#eeb859;width:3.25rem;height:.84rem;transform:translateY(.1rem)}
@@ -89,18 +89,18 @@ nav{display:grid;gap:var(--gap);position:relative;perspective:1100px}
   box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 1.8rem #ffbe5f09;
   transition:border-color .24s;
 }
-.agency{--base:#150607;--edge:#ff4545;--glow:#e22020}
-.agency:before{background:linear-gradient(92deg,#180608,#1d0607 30%,#150607 44%,#150608b0 54%,transparent 75%)}
-.agency:after{box-shadow:inset 0 1px 0 #ff988c24,inset 0 0 2rem #ff181511}
+.agency,.games{--base:#150607;--edge:#ff4545;--glow:#e22020}
+.agency:before,.games:before{background:linear-gradient(92deg,#180608,#1d0607 30%,#150607 44%,#150608b0 54%,transparent 75%)}
+.agency:after,.games:after{box-shadow:inset 0 1px 0 #ff988c24,inset 0 0 2rem #ff181511}
 .agency img{width:58%}
 .games img{width:55%}
 .discord img{width:56%}
 .label{position:relative;display:flex;flex-direction:column;gap:.3rem;pointer-events:none;max-width:65%;text-shadow:0 1px 10px var(--base)}
 .label strong{font-size:clamp(1.375rem,2.72svh,1.7rem);letter-spacing:-.035em;font-weight:730;line-height:1.18}
 .label>span{color:#dfd4c3;font-size:1rem;letter-spacing:-.012em;line-height:1.38}
-.agency .label strong{color:#fff7f4}
-.agency .label>span{color:#ffb7b1}
-.link:not(.agency) .label strong{color:#ffe4ab}
+.agency .label strong,.games .label strong{color:#fff7f4}
+.agency .label>span,.games .label>span{color:#ffb7b1}
+.discord .label strong,.tiktok .label strong{color:#ffe4ab}
 footer{margin:clamp(.9rem,2.5svh,1.7rem) auto 0;display:flex;justify-content:center}
 #replay{display:flex;align-items:center;gap:.54rem;min-height:2.75rem;padding:0 1rem;color:#e7d5b4;font-weight:540;letter-spacing:.01em;font-size:.9rem;border-radius:1.5rem;transition:color .2s,background-color .2s}
 #replay svg{width:1.06rem;height:1.06rem;stroke-width:2.1;transition:transform .5s}
@@ -136,26 +136,36 @@ h2{font-size:1.25rem;letter-spacing:-.03em}
 #skip svg{width:1.05rem;height:1.05rem}
 #skip:hover{background:#21180d}
 @keyframes appear{0%{visibility:hidden;opacity:0;transform:translateY(1.45rem)}100%{visibility:visible;opacity:1;transform:none}}
+.cinema{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-2;background:#0b0805}
+.cinema video,.cinema img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:7/5){
+  .cinema video,.cinema img{object-position:53% 48%}
+}
+@keyframes film{
+  0%{opacity:.045}
+  9%,84%{opacity:1}
+  100%{opacity:0}
+}
 @keyframes scene{
-  0%{opacity:.48;transform:scale(1.34) translateY(10%)}
-  58%{opacity:1;transform:scale(1.23) translateY(8%)}
+  0%,68%{opacity:.19;transform:scale(1.13)}
+  84%{opacity:1}
   100%{opacity:1;transform:scale(1)}
 }
 @keyframes hit{
-  0%{visibility:hidden;opacity:0;transform:translateY(var(--rise,28svh)) scale(.18);filter:brightness(3) blur(7px)}
-  24%{visibility:visible;opacity:1;transform:translateY(var(--rise,28svh)) scale(1.35);filter:brightness(1.38) drop-shadow(0 0 25px #ffb52f)}
-  46%{opacity:1;transform:translateY(var(--rise,28svh)) scale(1.2);filter:brightness(1) drop-shadow(0 0 23px #ffa31161)}
-  96%{transform:translateY(-.25svh) scale(.995)}
+  0%{visibility:hidden;opacity:0;transform:translateY(var(--rise,28svh)) scale(.92);filter:brightness(2.4) blur(6px)}
+  23%{visibility:visible;opacity:1;transform:translateY(var(--rise,28svh)) scale(1.31);filter:brightness(1.23) drop-shadow(0 0 22px #ffb22f99)}
+  46%{opacity:1;transform:translateY(var(--rise,28svh)) scale(1.23);filter:brightness(1) drop-shadow(0 0 23px #ffa31161)}
   100%{transform:none}
 }
-.opening .world{animation:scene 3.28s cubic-bezier(.27,.62,.29,1) backwards}
-.opening .mark{animation:hit 1.15s 1.92s cubic-bezier(.26,.69,.25,1) backwards}
-.opening .wordmark,.opening .tools{animation:appear .45s 2.74s backwards}
-.opening .link,.opening footer{animation:appear .44s cubic-bezier(.18,.77,.25,1) backwards}
-.opening .agency{animation-delay:2.73s}.opening .games{animation-delay:2.81s}
-.opening .tiktok{animation-delay:2.89s}.opening .discord{animation-delay:2.97s}
-.opening footer{animation-delay:3.05s}
-.waiting .world,.waiting .mark,.waiting .wordmark,.waiting .tools,.waiting .link,.waiting footer{animation-play-state:paused}
+.opening .cinema{display:block;animation:film 3.86s ease-in-out both}
+.opening .world{animation:scene 4.64s cubic-bezier(.26,.69,.29,1) backwards}
+.opening .mark{animation:hit 1.14s 3.46s cubic-bezier(.3,.64,.28,1) backwards}
+.opening .wordmark,.opening .tools{animation:appear .47s 4.25s backwards}
+.opening .link,.opening footer{animation:appear .47s cubic-bezier(.18,.77,.25,1) backwards}
+.opening .agency{animation-delay:4.21s}.opening .games{animation-delay:4.29s}
+.opening .discord{animation-delay:4.37s}.opening .tiktok{animation-delay:4.45s}
+.opening footer{animation-delay:4.53s}
+.waiting .world,.waiting .cinema,.waiting .mark,.waiting .wordmark,.waiting .tools,.waiting .link,.waiting footer{animation-play-state:paused}
 .still .skyglow,.still .sheen:after{animation:none}
 .still .world .mountains,.still .link,.still .link img,.still .circle,.still #replay svg{transition:none;transform:none}
 @media(min-aspect-ratio:2/1){.world .mountains{background-size:cover;background-position:center 36%}}

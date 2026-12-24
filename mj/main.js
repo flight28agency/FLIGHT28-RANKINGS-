@@ -34,25 +34,25 @@
     if(!moving||!ctx||document.hidden){request=0;return;}
     request=requestAnimationFrame(render);
     const gap=time-last;
-    if(gap<30 && !playing)return;
+    if((gap<30&&!playing)||(playing&&time-start<3160))return;
     const dt=Math.max(0,Math.min(gap,65))/1000;
     last=time;
     ctx.clearRect(0,0,W,H);
+    const elapsed=time-start;
     ctx.fillStyle='#ffdf96';
     for(const p of field){
       p.y-=dt*p.speed;
       p.x+=dt*Math.cos(p.phase+time/1800)*6;
       if(p.y<-8){p.y=H+6;p.x=Math.random()*W;}
-      ctx.globalAlpha=.38+.3*Math.sin(p.phase+time/1080);
+      ctx.globalAlpha=(.38+.3*Math.sin(p.phase+time/1080))*(playing?Math.min(1,(elapsed-3160)/910):1);
       ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,2*Math.PI);ctx.fill();
     }
     ctx.globalAlpha=1;
     if(!playing)return;
-    const elapsed=time-start;
-    if(elapsed<2620 && window.jetFlyover)window.jetFlyover(ctx,W,H,elapsed/1000);
-    if(elapsed>=2560)skip.hidden=true;
-    if(blast.length && elapsed>2000){
-      const progress=(elapsed-2000)/930;
+    if(elapsed<4160 && window.jetFlyover)window.jetFlyover(ctx,W,H,elapsed/1000);
+    if(elapsed>=4100)skip.hidden=true;
+    if(blast.length && elapsed>3570){
+      const progress=(elapsed-3570)/910;
       if(progress>1.2){blast=[];return;}
       ctx.strokeStyle='#ffd06a';
       ctx.lineCap='round';
@@ -71,6 +71,7 @@
   function run(){if(!request&&moving&&!document.hidden&&ctx)request=requestAnimationFrame(render);}
   function clearIntro(){
     clearTimeout(finish);
+    window.flightScene?.stop();
     root.classList.remove('opening','waiting');
     skip.hidden=true;playing=false;
     blast=[];
@@ -80,13 +81,19 @@
     clearIntro();
     if(!moving)return;
     void root.offsetWidth;
-    burst();
     playing=true;
+    start=Infinity;
     skip.hidden=false;
-    root.classList.add('opening');
-    root.classList.remove('waiting');
-    run();
-    finish=setTimeout(clearIntro,3540);
+    root.classList.add('opening','waiting');
+    function cue(){
+      if(!playing)return;
+      burst();
+      root.classList.remove('waiting');
+      run();
+      finish=setTimeout(clearIntro,5010);
+    }
+    if(window.flightScene)window.flightScene.play(cue);
+    else cue();
   }
   function setMotion(enabled,preference=false){
     moving=enabled;
